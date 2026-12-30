@@ -45,8 +45,15 @@ const httpMethods = [
   },
 ];
 
+type MethodResponse = {
+  success?: boolean;
+  data?: unknown;
+  loading: boolean;
+  visible: boolean;
+};
+
 export default function HTTPMethodsPage() {
-  const [responses, setResponses] = useState<any>({});
+  const [responses, setResponses] = useState<Record<string, MethodResponse>>({});
 
   const testEndpoint = async (method: string, endpoint: string) => {
     setResponses((prev) => ({
@@ -83,7 +90,7 @@ export default function HTTPMethodsPage() {
   };
 
   useEffect(() => {
-    const timers: any = {};
+    const timers: Record<string, ReturnType<typeof setTimeout>> = {};
 
     Object.keys(responses).forEach((method) => {
       const response = responses[method];
